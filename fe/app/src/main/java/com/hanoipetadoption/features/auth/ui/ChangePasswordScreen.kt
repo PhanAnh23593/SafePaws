@@ -84,6 +84,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
+import androidx.activity.compose.BackHandler
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChangePasswordScreen(
@@ -93,6 +95,10 @@ fun ChangePasswordScreen(
     onNavigateToForgotPassword: () -> Unit = {},
     onNavigateToLogin: () -> Unit = {}
 ) {
+    // Xử lý nút Back hệ thống -> Về màn hình Cá nhân
+    BackHandler {
+        onBackClick()
+    }
     var currentPassword by remember { mutableStateOf("") }
     var newPassword by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }

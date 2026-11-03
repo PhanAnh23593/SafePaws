@@ -7,6 +7,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,11 +37,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.hanoipetadoption.R
 import com.hanoipetadoption.core.utils.UserPreferences
 import com.hanoipetadoption.ui.theme.DarkBrownText
 import com.hanoipetadoption.ui.theme.NeutralBackground
@@ -100,19 +103,21 @@ fun SplashScreen(
         ) {
             Spacer(modifier = Modifier.weight(1f))
 
-            // Card Logo màu Trắng với Shadow mềm
+            // Card Logo sử dụng logo.png từ drawable
             Surface(
-                modifier = Modifier.size(128.dp),
-                shape = RoundedCornerShape(32.dp),
-                color = Color.White,
+                modifier = Modifier.size(136.dp),
+                shape = RoundedCornerShape(36.dp),
+                color = Color(0xFFFAF5ED),
                 shadowElevation = 8.dp
             ) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    HousePawLogo(
-                        modifier = Modifier.size(76.dp)
+                    Image(
+                        painter = painterResource(id = R.drawable.logo),
+                        contentDescription = "App Logo",
+                        modifier = Modifier.size(112.dp)
                     )
                 }
             }
@@ -121,7 +126,7 @@ fun SplashScreen(
 
             // Tiêu đề thương hiệu HANOI PET ADOPTION
             Text(
-                text = "HANOI PET ADOPTION",
+                text = "Safe Paws",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontFamily = PlusJakartaSans,
                     fontWeight = FontWeight.ExtraBold,
@@ -163,65 +168,6 @@ fun SplashScreen(
                     color = Color(0xFFA09080)
                 ),
                 modifier = Modifier.padding(bottom = 24.dp)
-            )
-        }
-    }
-}
-
-/**
- * Vẽ Logo Ngôi nhà + Chân chó (Gradient Vàng - Cam)
- */
-@Composable
-private fun HousePawLogo(modifier: Modifier = Modifier) {
-    Canvas(modifier = modifier) {
-        val width = size.width
-        val height = size.height
-
-        // Đường vẽ Ngôi nhà
-        val housePath = Path().apply {
-            moveTo(width * 0.5f, height * 0.12f)
-            lineTo(width * 0.88f, height * 0.40f)
-            lineTo(width * 0.80f, height * 0.40f)
-            lineTo(width * 0.80f, height * 0.26f)
-            lineTo(width * 0.72f, height * 0.26f)
-            lineTo(width * 0.72f, height * 0.35f)
-            lineTo(width * 0.82f, height * 0.44f)
-            lineTo(width * 0.82f, height * 0.82f)
-            cubicTo(width * 0.82f, height * 0.87f, width * 0.77f, height * 0.90f, width * 0.72f, height * 0.90f)
-            lineTo(width * 0.28f, height * 0.90f)
-            cubicTo(width * 0.23f, height * 0.90f, width * 0.18f, height * 0.87f, width * 0.18f, height * 0.82f)
-            lineTo(width * 0.18f, height * 0.44f)
-            lineTo(width * 0.12f, height * 0.40f)
-            close()
-        }
-
-        val gradientBrush = Brush.verticalGradient(
-            colors = listOf(Color(0xFFFFCC00), Color(0xFFFF8A00))
-        )
-        drawPath(path = housePath, brush = gradientBrush)
-
-        // Lòng bàn chân chó trung tâm (Trắng)
-        val padRadius = width * 0.11f
-        val padCenter = Offset(width * 0.5f, height * 0.65f)
-        drawCircle(
-            color = Color.White,
-            radius = padRadius,
-            center = padCenter
-        )
-
-        // 4 ngón chân chó (Trắng)
-        val toeRadius = width * 0.042f
-        val toes = listOf(
-            Offset(width * 0.37f, height * 0.48f),
-            Offset(width * 0.45f, height * 0.43f),
-            Offset(width * 0.55f, height * 0.43f),
-            Offset(width * 0.63f, height * 0.48f)
-        )
-        toes.forEach { toeCenter ->
-            drawCircle(
-                color = Color.White,
-                radius = toeRadius,
-                center = toeCenter
             )
         }
     }
