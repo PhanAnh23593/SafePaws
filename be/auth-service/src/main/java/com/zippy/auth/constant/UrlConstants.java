@@ -15,6 +15,7 @@ public final class UrlConstants {
     public static final String REFRESH = AUTH_BASE + "/refresh";
     public static final String LOGOUT = AUTH_BASE + "/logout";
     public static final String ME = AUTH_BASE + "/me";
+    public static final String PERMISSIONS = AUTH_BASE + "/permissions";
 
     public static final String HEALTH = "/actuator/health";
     public static final String LIVENESS = HEALTH + "/liveness";

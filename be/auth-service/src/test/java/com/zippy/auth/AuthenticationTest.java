@@ -37,6 +37,7 @@ class AuthenticationTest {
     private final Set<UUID> revokedSessions = java.util.concurrent.ConcurrentHashMap.newKeySet();
     @Autowired TestRestTemplate http;
     @Autowired UserRepository users;
+    @Autowired RoleRepository roles;
     @Autowired RefreshTokenRepository tokens;
     @Autowired PasswordEncoder passwords;
     private static final String PASSWORD = "Correct!123";
@@ -66,6 +67,33 @@ class AuthenticationTest {
         assertThat(response.getBody().toString()).doesNotContain(PASSWORD, "password", "$2");
         assertThat(response.getHeaders().getFirst("Set-Cookie")).isNull();
         return response.getBody().path("data");
+    }
+    @Test void permissionsReflectCurrentStaffRoleAndRejectLoggedOutSession() {
+        var user = users.findByEmail("test@gmail.com").orElseThrow();
+        var staffRole = roles.findByName(com.zippy.auth.domain.enums.RoleName.ROLE_HPA_STAFF).orElseGet(() -> {
+            var role = new com.zippy.auth.domain.entity.Role();
+            role.setName(com.zippy.auth.domain.enums.RoleName.ROLE_HPA_STAFF);
+            return roles.save(role);
+        });
+        user.setRoles(new HashSet<>(Set.of(staffRole)));
+        users.save(user);
+        String accessToken = login().path("accessToken").asText();
+        var headers = new HttpHeaders();
+        headers.setBearerAuth(accessToken);
+        var permissions = http.exchange("/api/auth/permissions", HttpMethod.GET, new HttpEntity<>(headers), JsonNode.class);
+        assertThat(permissions.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(permissions.getHeaders().getCacheControl()).isEqualTo("no-store");
+        assertThat(permissions.getBody().path("data").path("roles").get(0).asText()).isEqualTo("ROLE_HPA_STAFF");
+        assertThat(permissions.getBody().path("data").path("userId").asText()).isEqualTo(user.getId().toString());
+        user.setRoles(new HashSet<>());
+        users.save(user);
+        var removed = http.exchange("/api/auth/permissions", HttpMethod.GET, new HttpEntity<>(headers), JsonNode.class);
+        assertThat(removed.getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(removed.getBody().path("data").path("roles").isEmpty()).isTrue();
+        assertThat(http.exchange("/api/auth/logout", HttpMethod.POST, new HttpEntity<>(headers), JsonNode.class)
+            .getStatusCode()).isEqualTo(HttpStatus.OK);
+        assertThat(http.exchange("/api/auth/permissions", HttpMethod.GET, new HttpEntity<>(headers), JsonNode.class)
+            .getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
     }
     @ParameterizedTest
     @org.junit.jupiter.params.provider.ValueSource(strings = {

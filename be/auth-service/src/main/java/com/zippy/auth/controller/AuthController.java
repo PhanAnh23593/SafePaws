@@ -88,4 +88,12 @@ public class AuthController {
     public ApiResponse<UserResponse> me(@AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.ok("Current user", auth.me(principal.id()));
     }
+    @GetMapping(UrlConstants.PERMISSIONS) @SecurityRequirement(name = "bearerAuth")
+    public ApiResponse<PermissionsResponse> permissions(@AuthenticationPrincipal UserPrincipal principal,
+            jakarta.servlet.http.HttpServletResponse response) {
+        response.setHeader("Cache-Control", "no-store");
+        return ApiResponse.ok("Current permissions", new PermissionsResponse(principal.id(),
+            principal.getAuthorities().stream().map(org.springframework.security.core.GrantedAuthority::getAuthority)
+                .sorted().toList()));
+    }
 }
