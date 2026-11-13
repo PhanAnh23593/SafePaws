@@ -20,3 +20,15 @@ val Brown = Color(0xff994700)
 // Additional Shades
 val DarkBrownText = Color(0xFF3E2723)
 val DarkSurface = Color(0xFF232323)
+
+// Animal record form
+val AnimalReadyGreen = Color(0xFF006E2F)
+val AnimalTreatmentGold = Color(0xFF795900)
+val AnimalIsolationRed = Color(0xFFBA1A1A)
+val AnimalFormText = Color(0xFF1F1A17)
+val AnimalFormMuted = Color(0xFF705D51)
+val AnimalFormField = Color(0xFFF5F3F0)
+val AnimalFormPlaceholder = Color(0xFFD9B6A2)
+val AnimalFormDivider = Color(0xFFEFECE6)
+val AnimalFormCode = Color(0xFFECEAE7)
+val AnimalFormSource = Color(0xFFFFDCC8)

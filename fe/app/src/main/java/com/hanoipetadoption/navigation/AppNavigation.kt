@@ -1,5 +1,6 @@
 package com.hanoipetadoption.navigation
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -82,7 +83,7 @@ fun AppNavigation(
                     navController.popBackStack()
                 },
                 onNavigateToOtp = { email ->
-                    navController.navigate("${NavRoutes.OTP_VERIFICATION}/$email")
+                    navController.navigate("${NavRoutes.OTP_VERIFICATION}/${Uri.encode(email)}")
                 }
             )
         }
@@ -177,7 +178,10 @@ fun AppNavigation(
         composable(NavRoutes.ADMIN_OPS) {
             AdminOpsScreen(
                 onBackClick = {
-                    navController.popBackStack()
+                    navController.navigate("${NavRoutes.HOME}?tab=3") {
+                        popUpTo(NavRoutes.HOME) { inclusive = true }
+                        launchSingleTop = true
+                    }
                 },
                 onNavigateToAnimalRecords = {
                     navController.navigate(NavRoutes.ANIMAL_RECORDS)

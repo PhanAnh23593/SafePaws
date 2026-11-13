@@ -5,7 +5,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,12 +29,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.ErrorOutline
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -72,7 +70,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.hanoipetadoption.R
 import com.hanoipetadoption.core.utils.UserPreferences
+import com.hanoipetadoption.core.utils.evaluatePassword
 import com.hanoipetadoption.ui.components.CustomTextField
+import com.hanoipetadoption.ui.components.ErrorMessageBanner
 import com.hanoipetadoption.ui.components.PrimaryButton
 import com.hanoipetadoption.ui.theme.DarkBrownText
 import com.hanoipetadoption.ui.theme.DarkGreen
@@ -115,12 +115,12 @@ fun ResetPasswordScreen(
     }
 
     // Các tiêu chí kiểm tra mật khẩu
-    val hasMinLength = newPassword.length >= 8
-    val hasUpperAndLower = newPassword.any { it.isUpperCase() } && newPassword.any { it.isLowerCase() }
-    val hasDigit = newPassword.any { it.isDigit() }
-    val hasSpecialChar = newPassword.any { !it.isLetterOrDigit() }
-
-    val criteriaCount = listOf(hasMinLength, hasUpperAndLower, hasDigit, hasSpecialChar).count { it }
+    val criteria = evaluatePassword(newPassword)
+    val hasMinLength = criteria.hasMinLength
+    val hasUpperAndLower = criteria.hasUpperAndLower
+    val hasDigit = criteria.hasDigit
+    val hasSpecialChar = criteria.hasSpecialChar
+    val criteriaCount = criteria.score
 
     val (strengthLabel, strengthColor) = when {
         newPassword.isEmpty() -> "Chưa nhập" to Color.Gray
@@ -246,7 +246,7 @@ fun ResetPasswordScreen(
                     actions = {
                         Spacer(modifier = Modifier.width(52.dp))
                     },
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.Transparent
                     )
                 )
@@ -567,35 +567,11 @@ fun ResetPasswordScreen(
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         errorMessage?.let { msg ->
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 12.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                color = Color(0xFFFFDAD6),
-                                border = BorderStroke(1.dp, Color(0xFFFFB4AB))
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.ErrorOutline,
-                                        contentDescription = null,
-                                        tint = Color(0xFFBA1A1A),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = msg,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = Color(0xFF93000A),
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontSize = 13.sp
-                                        )
-                                    )
-                                }
-                            }
+                            ErrorMessageBanner(
+                                message = msg,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                                compact = false,
+                            )
                         }
                     }
 

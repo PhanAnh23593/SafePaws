@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.hanoipetadoption.navigation.AppNavigation
+import com.hanoipetadoption.ui.components.ClearFocusOnOutsideTap
 import com.hanoipetadoption.ui.theme.NeutralBackground
 import com.hanoipetadoption.ui.theme.SafePawsTheme
 
@@ -32,7 +33,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             SafePawsTheme {
-                Box(
+                ClearFocusOnOutsideTap(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(NeutralBackground)

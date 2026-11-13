@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -95,8 +96,8 @@ fun DashboardScreen(
     onNavigateToAdminOps: () -> Unit = {},
     onLogout: () -> Unit = {}
 ) {
-    var searchText by remember { mutableStateOf("") }
-    var selectedBottomTab by remember(initialTab) { mutableIntStateOf(initialTab) }
+    var searchText by rememberSaveable { mutableStateOf("") }
+    var selectedBottomTab by rememberSaveable(initialTab) { mutableIntStateOf(initialTab) }
 
     // Xử lý nút Back hệ thống: Nếu đang ở tab khác Trang chủ (tab 0) thì về Trang chủ
     BackHandler(enabled = selectedBottomTab != 0) {
@@ -151,9 +152,9 @@ fun DashboardScreen(
     }
 
     val context = LocalContext.current
-    val isAdmin = remember { UserPreferences.isAdmin(context) }
-    val currentUserName = remember { UserPreferences.getUserName(context) }
-    val currentUserEmail = remember { UserPreferences.getUserEmail(context) }
+    val isAdmin = remember(context) { UserPreferences.isAdmin(context) }
+    val currentUserName = remember(context) { UserPreferences.getUserName(context) }
+    val currentUserEmail = remember(context) { UserPreferences.getUserEmail(context) }
 
     Scaffold(
         bottomBar = {
@@ -218,7 +219,7 @@ fun DashboardScreen(
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                             contentPadding = PaddingValues(horizontal = 2.dp)
                         ) {
-                            items(recommendedPets) { pet ->
+                            items(recommendedPets, key = { it.id }, contentType = { "recommended_pet" }) { pet ->
                                 RecommendedPetCard(
                                     pet = pet,
                                     onClick = { onPetClick(pet.id) }
@@ -549,7 +550,7 @@ private fun RecommendedPetCard(
     pet: RecommendedPetItem,
     onClick: () -> Unit
 ) {
-    var isFav by remember { mutableStateOf(pet.isFavorite) }
+    var isFav by rememberSaveable(pet.id) { mutableStateOf(pet.isFavorite) }
 
     Card(
         modifier = Modifier
@@ -670,7 +671,7 @@ private fun NearbyPetCard(
     pet: NearbyPetItem,
     onClick: () -> Unit
 ) {
-    var isFav by remember { mutableStateOf(pet.isFavorite) }
+    var isFav by rememberSaveable(pet.id) { mutableStateOf(pet.isFavorite) }
 
     Card(
         modifier = Modifier
@@ -907,7 +908,8 @@ private fun BottomNavItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier
-            .clickable { onClick() }
+            .clip(RoundedCornerShape(24.dp))
+            .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp)
     ) {
         Icon(

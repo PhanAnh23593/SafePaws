@@ -1,9 +1,5 @@
 [
     {
-        "merged": "com.hanoipetadoption.app-debug-58:/drawable_next.xml.flat",
-        "source": "com.hanoipetadoption.app-main-60:/drawable/next.xml"
-    },
-    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_login.xml.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\login.xml"
     },
@@ -14,10 +10,6 @@
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\font_plusjakartasans_semibold.ttf.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\font\\plusjakartasans_semibold.ttf"
-    },
-    {
-        "merged": "com.hanoipetadoption.app-debug-58:/drawable_back.xml.flat",
-        "source": "com.hanoipetadoption.app-main-60:/drawable/back.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_vaccine.xml.flat",
@@ -36,12 +28,20 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_bandage.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\bandage.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-mdpi_ic_launcher_round.webp.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-mdpi\\ic_launcher_round.webp"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_ic_launcher_foreground.xml.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_profile_circle.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\profile_circle.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
@@ -60,6 +60,18 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\timer.xml"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_cat.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\cat.xml"
+    },
+    {
+        "merged": "com.hanoipetadoption.app-debug-58:/drawable_trash_delete.xml.flat",
+        "source": "com.hanoipetadoption.app-main-60:/drawable/trash_delete.xml"
+    },
+    {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_dog.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\dog.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-xhdpi_ic_launcher_foreground.webp.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-xhdpi\\ic_launcher_foreground.webp"
     },
@@ -76,12 +88,24 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-anydpi-v26\\ic_launcher.xml"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_category.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\category.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\xml_backup_rules.xml.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\xml\\backup_rules.xml"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_clock.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\clock.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-mdpi_ic_launcher.webp.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_id_card.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\id_card.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\font_plusjakartasans_italic.ttf.flat",
@@ -104,8 +128,16 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\font\\plusjakartasans_bold.ttf"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_shield_user.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\shield_user.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_emergency.xml.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\emergency.xml"
+    },
+    {
+        "merged": "com.hanoipetadoption.app-debug-58:/drawable_trash_can.xml.flat",
+        "source": "com.hanoipetadoption.app-main-60:/drawable/trash_can.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
@@ -128,6 +160,14 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\paw_print.xml"
     },
     {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_skip_to_last_page.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\skip_to_last_page.xml"
+    },
+    {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_back_to_first_page.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\back_to_first_page.xml"
+    },
+    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-mdpi_ic_launcher_foreground.webp.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-mdpi\\ic_launcher_foreground.webp"
     },
@@ -136,8 +176,8 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-xhdpi\\ic_launcher.webp"
     },
     {
-        "merged": "com.hanoipetadoption.app-debug-58:/drawable_skip_to_last_page.xml.flat",
-        "source": "com.hanoipetadoption.app-main-60:/drawable/skip_to_last_page.xml"
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_back.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\back.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_ic_launcher_background.xml.flat",
@@ -164,10 +204,6 @@
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\shield_check.xml"
     },
     {
-        "merged": "com.hanoipetadoption.app-debug-58:/drawable_back_to_first_page.xml.flat",
-        "source": "com.hanoipetadoption.app-main-60:/drawable/back_to_first_page.xml"
-    },
-    {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_verify.xml.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\verify.xml"
     },
@@ -186,6 +222,10 @@
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
         "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\mipmap-xxhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\drawable_next.xml.flat",
+        "source": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-main-60:\\drawable\\next.xml"
     },
     {
         "merged": "C:\\Users\\ngohu\\.gradle\\daemon\\9.5.0\\com.hanoipetadoption.app-debug-58:\\font_plusjakartasans_medium.ttf.flat",

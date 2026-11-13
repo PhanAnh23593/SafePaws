@@ -1,5 +1,6 @@
 package com.hanoipetadoption.features.admin.ui
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -23,12 +25,14 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -45,6 +49,9 @@ import coil.compose.AsyncImage
 import com.hanoipetadoption.R
 import com.hanoipetadoption.core.data.mock.MockPetDatabase
 import com.hanoipetadoption.core.data.model.DongVat
+import com.hanoipetadoption.core.utils.pageWindow
+import com.hanoipetadoption.features.admin.data.mock.sampleAnimalRecords
+import com.hanoipetadoption.features.admin.model.RecordPetItem
 import com.hanoipetadoption.ui.theme.SafePawsTheme
 
 // Colors
@@ -64,16 +71,6 @@ private val BtnEditBg = Color(0xFFF4F0EA)
 private val BtnDeleteBg = Color(0xFFFEE2E2)
 private val BtnDeleteText = Color(0xFFDC2626)
 
-data class RecordPetItem(
-    val code: String,
-    val pet: DongVat,
-    val daysAtStation: String,
-    val statusTag: String, // "Sẵn sàng nhận nuôi", "Đang điều trị", "Chờ xét duyệt đơn", "Chờ bàn giao"
-    val medicalNote: String,
-    val ratingText: String,
-    val rescueLocationNote: String
-)
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnimalRecordManagementScreen(
@@ -81,11 +78,14 @@ fun AnimalRecordManagementScreen(
     onAddPetClick: () -> Unit = {},
     onEditPetClick: (DongVat) -> Unit = {}
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedCategoryIndex by remember { mutableIntStateOf(0) } // 0: Tất cả, 1: Chó, 2: Mèo
+    val context = LocalContext.current
+    var showAdd by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var selectedCategoryIndex by rememberSaveable { mutableIntStateOf(0) } // 0: Tất cả, 1: Chó, 2: Mèo
 
-    var currentPage by remember { mutableIntStateOf(1) }
+    var currentPage by rememberSaveable { mutableIntStateOf(1) }
     val pageSize = 4
+    val listState = rememberLazyListState()
 
     var itemToDelete by remember { mutableStateOf<RecordPetItem?>(null) }
 
@@ -98,78 +98,93 @@ fun AnimalRecordManagementScreen(
     val baseList = remember { MockPetDatabase.getAllPets() }
 
     val recordList = remember(baseList) {
-        mutableStateListOf(
-            RecordPetItem(
-                code = "HDV-2026-0001",
-                pet = baseList.find { it.maDongVat == "DV002" } ?: baseList[1],
-                daysAtStation = "Lưu trạm 12 ngày",
-                statusTag = "Sẵn sàng nhận nuôi",
-                medicalNote = "💉 Vắc-xin 4 bệnh & tẩy giun",
-                ratingText = "5/5",
-                rescueLocationNote = "Ca cứu hộ #CS1-2024-0428 [Cầu..."
-            ),
-            RecordPetItem(
-                code = "HDV-2026-0002",
-                pet = baseList.find { it.maDongVat == "DV001" } ?: baseList[0],
-                daysAtStation = "Lưu trạm 5 ngày",
-                statusTag = "Đang điều trị",
-                medicalNote = "🏥 Hạ thân nhiệt nhẹ, theo dõi 24h",
-                ratingText = "3/5",
-                rescueLocationNote = "Cứu hộ kẹt cống Cầu Giấy (02/0..."
-            ),
-            RecordPetItem(
-                code = "HDV-2026-0003",
-                pet = baseList.find { it.maDongVat == "DV003" } ?: baseList[2],
-                daysAtStation = "Lưu trạm 21 ngày",
-                statusTag = "Chờ xét duyệt đơn",
-                medicalNote = "✅ Đã triệt sản & ổn định",
-                ratingText = "4/5",
-                rescueLocationNote = "Người dân giao nộp Kim Mã (28/..."
-            ),
-            RecordPetItem(
-                code = "HDV-2026-0004",
-                pet = baseList.find { it.maDongVat == "DV004" } ?: baseList[3],
-                daysAtStation = "Lưu trạm 35 ngày",
-                statusTag = "Chờ bàn giao",
-                medicalNote = "✅ Khỏe mạnh, thân thiện",
-                ratingText = "5/5",
-                rescueLocationNote = "Trạm cứu hộ HPA tiếp nhận"
-            ),
-            RecordPetItem(
-                code = "HDV-2026-0005",
-                pet = baseList.find { it.maDongVat == "DV005" } ?: baseList[4],
-                daysAtStation = "Lưu trạm 8 ngày",
-                statusTag = "Sẵn sàng nhận nuôi",
-                medicalNote = "💉 Đã tiêm phòng dại & tẩy giun",
-                ratingText = "5/5",
-                rescueLocationNote = "Người dân tự nguyện đưa đến"
-            )
+        sampleAnimalRecords(baseList).toMutableStateList()
+    }
+
+    var nextRecordNumber by rememberSaveable {
+        mutableIntStateOf(
+            maxOf(
+                recordList.maxOfOrNull { it.code.substringAfterLast("-").toIntOrNull() ?: 0 } ?: 0,
+                baseList.maxOfOrNull { it.maDongVat.removePrefix("DV").toIntOrNull() ?: 0 } ?: 0,
+            ) + 1
         )
+    }
+    var editingCode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    if (showAdd) {
+        AddAnimalRecordScreen(
+            onBack = { showAdd = false },
+            newRecordNumber = nextRecordNumber,
+            onCreate = { created ->
+                recordList.add(0, created)
+                nextRecordNumber++
+                searchQuery = ""
+                selectedCategoryIndex = 0
+                currentPage = 1
+                showAdd = false
+                Toast.makeText(context, "Đã thêm hồ sơ bé ${created.pet.ten} thành công.", Toast.LENGTH_SHORT).show()
+            },
+        )
+        return
+    }
+    val editingRecord = recordList.firstOrNull { it.code == editingCode }
+    if (editingRecord != null) {
+        androidx.compose.runtime.key(editingRecord.code) {
+            EditAnimalRecordScreen(
+                record = editingRecord,
+                onBack = { editingCode = null },
+                onUpdate = { updated ->
+                    val index = recordList.indexOfFirst { it.code == updated.code }
+                    if (index >= 0) {
+                        recordList[index] = updated
+                        editingCode = null
+                        Toast.makeText(
+                            context,
+                            "Đã sửa hồ sơ bé ${updated.pet.ten} thành công.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        Toast.makeText(
+                            context,
+                            "Không tìm thấy hồ sơ cần sửa. Vui lòng thử lại.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            )
+        }
+        return
     }
 
     // Hộp thoại xác nhận xóa hồ sơ
-    if (itemToDelete != null) {
+    itemToDelete?.let { record ->
         DeleteConfirmationDialog(
-            item = itemToDelete!!,
+            item = record,
             onConfirmDelete = {
-                recordList.remove(itemToDelete)
+                val deleted = recordList.remove(record)
                 itemToDelete = null
+                val message = if (deleted) {
+                    "Đã xóa hồ sơ bé ${record.pet.ten} thành công."
+                } else {
+                    "Không tìm thấy hồ sơ cần xóa. Vui lòng thử lại."
+                }
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
             },
             onDismiss = { itemToDelete = null }
         )
     }
 
     // Thống kê số lượng thực tế từ cơ sở dữ liệu
-    val totalCount = recordList.size
-    val dogCount = recordList.count { it.pet.loai.equals("Cho", ignoreCase = true) }
-    val catCount = recordList.count { it.pet.loai.equals("Meo", ignoreCase = true) }
-    val readyCount = recordList.count { it.statusTag == "Sẵn sàng nhận nuôi" }
-    val treatCount = recordList.count { it.statusTag == "Đang điều trị" }
-    val reviewCount = recordList.count { it.statusTag == "Chờ xét duyệt đơn" || it.statusTag == "Chờ bàn giao" }
+    val records = recordList.toList()
+    val totalCount = records.size
+    val dogCount = records.count { it.pet.loai.equals("Cho", ignoreCase = true) }
+    val catCount = records.count { it.pet.loai.equals("Meo", ignoreCase = true) }
+    val readyCount = records.count { it.statusTag == "Sẵn sàng nhận nuôi" }
+    val treatCount = records.count { it.statusTag == "Đang điều trị" }
+    val reviewCount = records.count { it.statusTag == "Chờ xét duyệt đơn" || it.statusTag == "Chờ bàn giao" }
 
     // Lọc danh sách theo từ khóa tìm kiếm và danh mục
-    val filteredList = remember(searchQuery, selectedCategoryIndex, recordList) {
-        recordList.filter { item ->
+    val filteredList = remember(searchQuery, selectedCategoryIndex, records) {
+        records.filter { item ->
             val matchCategory = when (selectedCategoryIndex) {
                 1 -> item.pet.loai.equals("Cho", ignoreCase = true)
                 2 -> item.pet.loai.equals("Meo", ignoreCase = true)
@@ -184,15 +199,9 @@ fun AnimalRecordManagementScreen(
         }
     }
 
-    // Reset về trang 1 khi đổi từ khóa tìm kiếm hoặc danh mục
-    LaunchedEffect(searchQuery, selectedCategoryIndex) {
-        currentPage = 1
-    }
-
     val totalItems = filteredList.size
-    val pagedList = remember(filteredList, currentPage) {
-        filteredList.chunked(pageSize).getOrNull(currentPage - 1) ?: emptyList()
-    }
+    val page = pageWindow(totalItems, currentPage, pageSize)
+    val pagedList = filteredList.subList(page.fromIndex, page.toIndex)
 
     Scaffold(
         topBar = {
@@ -221,7 +230,7 @@ fun AnimalRecordManagementScreen(
                             .size(38.dp)
                             .clip(CircleShape)
                             .background(OrangePrimary)
-                            .clickable { onAddPetClick() },
+                            .clickable { showAdd = true; onAddPetClick() },
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -318,7 +327,7 @@ fun AnimalRecordManagementScreen(
 
                         BasicTextField(
                             value = searchQuery,
-                            onValueChange = { searchQuery = it },
+                            onValueChange = { searchQuery = it; currentPage = 1 },
                             singleLine = true,
                             textStyle = LocalTextStyle.current.copy(
                                 color = DarkText,
@@ -356,7 +365,7 @@ fun AnimalRecordManagementScreen(
                 contentPadding = PaddingValues(horizontal = 2.dp)
             ) {
                 val categories = listOf("Tất cả ($totalCount)", "Chó ($dogCount)", "Mèo ($catCount)")
-                items(categories.size) { index ->
+                items(categories.size, key = { it }, contentType = { "category" }) { index ->
                     val isSelected = selectedCategoryIndex == index
                     Box(
                         modifier = Modifier
@@ -367,7 +376,7 @@ fun AnimalRecordManagementScreen(
                                 if (isSelected) OrangePrimary else Color(0xFFEFECE6),
                                 RoundedCornerShape(20.dp)
                             )
-                            .clickable { selectedCategoryIndex = index }
+                            .clickable { selectedCategoryIndex = index; currentPage = 1 }
                             .padding(horizontal = 14.dp, vertical = 7.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -393,25 +402,26 @@ fun AnimalRecordManagementScreen(
 
             // 4. Animal Record Cards List
             LazyColumn(
+                state = listState,
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 contentPadding = PaddingValues(bottom = 12.dp)
             ) {
-                items(pagedList) { item ->
+                items(pagedList, key = { it.code }, contentType = { "animal_record" }) { item ->
                     AnimalRecordCard(
                         item = item,
-                        onEditClick = { onEditPetClick(item.pet) },
+                        onEditClick = { editingCode = item.code; onEditPetClick(item.pet) },
                         onDeleteClick = { itemToDelete = item }
                     )
                 }
 
                 // 5. Pagination Footer (Conditional: <= 1 page -> hidden)
-                item {
+                item(key = "pagination", contentType = "pagination") {
                     Spacer(modifier = Modifier.height(8.dp))
                     PaginationFooter(
                         totalItems = totalItems,
                         pageSize = pageSize,
-                        currentPage = currentPage,
+                        currentPage = page.page,
                         onPageChanged = { currentPage = it }
                     )
                 }
@@ -538,7 +548,7 @@ private fun AnimalRecordCard(
                         .clip(RoundedCornerShape(16.dp))
                 ) {
                     AsyncImage(
-                        model = if (item.pet.hinhAnh.startsWith("http")) item.pet.hinhAnh else "https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=400&auto=format&fit=crop",
+                        model = item.pet.hinhAnh.takeIf { it.isNotBlank() } ?: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=400&auto=format&fit=crop",
                         contentDescription = item.pet.ten,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
@@ -715,7 +725,9 @@ private fun DeleteConfirmationDialog(
     ) {
         Surface(
             modifier = Modifier
-                .fillMaxWidth(0.9f)
+                .padding(horizontal = 20.dp)
+                .widthIn(max = 480.dp)
+                .fillMaxWidth()
                 .wrapContentHeight(),
             shape = RoundedCornerShape(28.dp),
             color = Color.White,
@@ -730,25 +742,17 @@ private fun DeleteConfirmationDialog(
                 // 1. Top Trash Icon Header
                 Box(
                     modifier = Modifier
-                        .size(76.dp)
+                        .size(64.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFFCE8E8)),
+                        .background(Color(0xFFFFF2F2)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .clip(CircleShape)
-                            .background(Color(0xFFEF4444)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Delete",
-                            tint = Color.White,
-                            modifier = Modifier.size(26.dp)
-                        )
-                    }
+                    Icon(
+                        painter = painterResource(R.drawable.trash_delete),
+                        contentDescription = null,
+                        tint = Color(0xFFEF4444),
+                        modifier = Modifier.size(30.dp)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -766,16 +770,12 @@ private fun DeleteConfirmationDialog(
 
                 // 3. Description text with annotated string
                 val annotatedString = buildAnnotatedString {
-                    append("Bạn có chắc chắn muốn xóa hồ sơ mã ")
-                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = DarkText)) {
-                        append(item.code)
-                    }
-                    append(" của bé ")
+                    append("Bạn có chắc chắn muốn xóa hồ sơ của bé ")
                     withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = DarkText)) {
                         append(item.pet.ten)
                     }
                     append(" (")
-                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = Color(0xFFD97706))) {
+                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = com.hanoipetadoption.ui.theme.Brown)) {
                         append("#${item.pet.maDongVat}")
                     }
                     append(") khỏi hệ thống? Dữ liệu trong bảng ")
@@ -788,10 +788,10 @@ private fun DeleteConfirmationDialog(
 
                 Text(
                     text = annotatedString,
-                    fontSize = 13.5.sp,
-                    color = SubtitleText,
+                    fontSize = 14.sp,
+                    color = com.hanoipetadoption.ui.theme.AnimalFormMuted,
                     textAlign = TextAlign.Center,
-                    lineHeight = 20.sp
+                    lineHeight = 24.sp
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -804,7 +804,7 @@ private fun DeleteConfirmationDialog(
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = Color(0xFFF3EFEA),
+                            containerColor = Color(0xFFF5F5F5),
                             contentColor = Color(0xFF3D2E24)
                         ),
                         shape = RoundedCornerShape(25.dp),
@@ -827,6 +827,8 @@ private fun DeleteConfirmationDialog(
                             contentColor = Color.White
                         ),
                         shape = RoundedCornerShape(25.dp),
+                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 3.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(50.dp)
@@ -836,14 +838,14 @@ private fun DeleteConfirmationDialog(
                             horizontalArrangement = Arrangement.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete Confirm",
+                                painter = painterResource(R.drawable.trash_can),
+                                contentDescription = null,
                                 tint = Color.White,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = "Xóa",
+                                text = "Xác nhận xóa",
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Bold
                             )

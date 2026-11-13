@@ -76,13 +76,13 @@ fun OtpVerificationScreen(
     var timeLeft by remember { mutableIntStateOf(60) }
     var isTimerRunning by remember { mutableStateOf(true) }
 
-    LaunchedEffect(key1 = isTimerRunning, key2 = timeLeft) {
-        if (isTimerRunning && timeLeft > 0) {
+    LaunchedEffect(isTimerRunning) {
+        if (!isTimerRunning) return@LaunchedEffect
+        while (timeLeft > 0) {
             delay(1000L)
             timeLeft--
-        } else if (timeLeft == 0) {
-            isTimerRunning = false
         }
+        isTimerRunning = false
     }
 
     val scrollState = rememberScrollState()

@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,13 +28,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -47,9 +46,9 @@ import com.hanoipetadoption.R
 import com.hanoipetadoption.core.utils.UserPreferences
 import com.hanoipetadoption.ui.theme.DarkBrownText
 import com.hanoipetadoption.ui.theme.NeutralBackground
+import com.hanoipetadoption.ui.theme.PlusJakartaSans
 import com.hanoipetadoption.ui.theme.PrimaryOrange
 import com.hanoipetadoption.ui.theme.SafePawsTheme
-import com.hanoipetadoption.ui.theme.PlusJakartaSans
 import kotlinx.coroutines.delay
 
 @Composable
@@ -58,15 +57,17 @@ fun SplashScreen(
     onNavigateToHome: () -> Unit
 ) {
     val context = LocalContext.current
+    val navigateToHome by rememberUpdatedState(onNavigateToHome)
+    val navigateToLogin by rememberUpdatedState(onNavigateToLogin)
 
     // Kiểm tra trạng thái đăng nhập sau 2 giây
     LaunchedEffect(Unit) {
         delay(2000L)
         val isLoggedIn = UserPreferences.isLoggedIn(context)
         if (isLoggedIn) {
-            onNavigateToHome()
+            navigateToHome()
         } else {
-            onNavigateToLogin()
+            navigateToLogin()
         }
     }
 
@@ -219,19 +220,22 @@ private fun PulsingDotsIndicator(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(PrimaryOrange.copy(alpha = alpha1))
+                    .graphicsLayer { alpha = alpha1 }
+                    .background(PrimaryOrange)
             )
             Box(
                 modifier = Modifier
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(PrimaryOrange.copy(alpha = alpha2))
+                    .graphicsLayer { alpha = alpha2 }
+                    .background(PrimaryOrange)
             )
             Box(
                 modifier = Modifier
                     .size(8.dp)
                     .clip(CircleShape)
-                    .background(PrimaryOrange.copy(alpha = alpha3))
+                    .graphicsLayer { alpha = alpha3 }
+                    .background(PrimaryOrange)
             )
         }
     }

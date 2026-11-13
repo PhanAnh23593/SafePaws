@@ -14,15 +14,6 @@ fun HomeScreen(
     DashboardScreen(
         initialTab = initialTab,
         userName = "Hưng ✨",
-        onPetClick = { petId ->
-            // Handle pet click
-        },
-        onSeeAllRecommendedClick = {
-            // Handle see all recommended
-        },
-        onSeeAllNearbyClick = { 
-            // Handle see all nearby
-        },
         onChangePassword = onChangePassword,
         onNavigateToAdminOps = onNavigateToAdminOps,
         onLogout = onLogout

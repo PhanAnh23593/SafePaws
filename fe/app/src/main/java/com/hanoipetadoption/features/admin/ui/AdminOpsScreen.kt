@@ -515,7 +515,6 @@ private fun FeatureCard(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                // Top Row: Icon + Badge
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
