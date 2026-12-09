@@ -1,5 +1,6 @@
 package com.hanoipetadoption.navigation
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -7,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.hanoipetadoption.features.admin.ui.AdminOpsScreen
+import com.hanoipetadoption.features.admin.ui.AnimalRecordManagementScreen
 import com.hanoipetadoption.features.auth.ui.ChangePasswordScreen
 import com.hanoipetadoption.features.auth.ui.ForgotPasswordScreen
 import com.hanoipetadoption.features.auth.ui.LoginScreen
@@ -25,6 +28,8 @@ object NavRoutes {
     const val RESET_PASSWORD = "reset_password"
     const val CHANGE_PASSWORD = "change_password"
     const val HOME = "home"
+    const val ADMIN_OPS = "admin_ops"
+    const val ANIMAL_RECORDS = "animal_records"
 }
 
 @Composable
@@ -78,7 +83,7 @@ fun AppNavigation(
                     navController.popBackStack()
                 },
                 onNavigateToOtp = { email ->
-                    navController.navigate("${NavRoutes.OTP_VERIFICATION}/$email")
+                    navController.navigate("${NavRoutes.OTP_VERIFICATION}/${Uri.encode(email)}")
                 }
             )
         }
@@ -132,7 +137,9 @@ fun AppNavigation(
         composable(NavRoutes.CHANGE_PASSWORD) {
             ChangePasswordScreen(
                 onBackClick = {
-                    navController.popBackStack()
+                    navController.navigate("${NavRoutes.HOME}?tab=3") {
+                        popUpTo(NavRoutes.HOME) { inclusive = true }
+                    }
                 },
                 onNavigateToForgotPassword = {
                     navController.navigate(NavRoutes.FORGOT_PASSWORD)
@@ -145,9 +152,14 @@ fun AppNavigation(
             )
         }
 
-        // 6. Màn hình Trang chủ
-        composable(NavRoutes.HOME) {
+        // 6. Màn hình Trang chủ (hỗ trợ tham số initialTab để mở đúng tab Cá nhân)
+        composable(
+            route = "${NavRoutes.HOME}?tab={tab}",
+            arguments = listOf(navArgument("tab") { type = NavType.IntType; defaultValue = 0 })
+        ) { backStackEntry ->
+            val initialTab = backStackEntry.arguments?.getInt("tab") ?: 0
             HomeScreen(
+                initialTab = initialTab,
                 onLogout = {
                     navController.navigate(NavRoutes.LOGIN) {
                         popUpTo(NavRoutes.HOME) { inclusive = true }
@@ -155,6 +167,33 @@ fun AppNavigation(
                 },
                 onChangePassword = {
                     navController.navigate(NavRoutes.CHANGE_PASSWORD)
+                },
+                onNavigateToAdminOps = {
+                    navController.navigate(NavRoutes.ADMIN_OPS)
+                }
+            )
+        }
+
+        // 7. Màn hình Trung tâm Quản trị (Admin Ops Center)
+        composable(NavRoutes.ADMIN_OPS) {
+            AdminOpsScreen(
+                onBackClick = {
+                    navController.navigate("${NavRoutes.HOME}?tab=3") {
+                        popUpTo(NavRoutes.HOME) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToAnimalRecords = {
+                    navController.navigate(NavRoutes.ANIMAL_RECORDS)
+                }
+            )
+        }
+
+        // 8. Màn hình Quản lý Hồ sơ Động vật
+        composable(NavRoutes.ANIMAL_RECORDS) {
+            AnimalRecordManagementScreen(
+                onBackClick = {
+                    navController.popBackStack()
                 }
             )
         }

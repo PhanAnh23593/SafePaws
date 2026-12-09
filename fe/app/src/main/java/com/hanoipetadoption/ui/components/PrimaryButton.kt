@@ -23,7 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
@@ -154,27 +154,29 @@ fun Modifier.coloredShadow(
     offsetY: Dp = 6.dp,
     enabled: Boolean = true
 ): Modifier = if (enabled && alpha > 0f) {
-    this.drawBehind {
-        val shadowColor = color.copy(alpha = alpha).toArgb()
-        drawIntoCanvas { canvas ->
-            val paint = android.graphics.Paint().apply {
-                this.color = android.graphics.Color.TRANSPARENT
-                setShadowLayer(
-                    blurRadius.toPx(),
+    drawWithCache {
+        val paint = android.graphics.Paint().apply {
+            this.color = android.graphics.Color.TRANSPARENT
+            setShadowLayer(
+                blurRadius.toPx(),
+                0f,
+                offsetY.toPx(),
+                color.copy(alpha = alpha).toArgb()
+            )
+        }
+        val radius = borderRadius.toPx()
+        onDrawBehind {
+            drawIntoCanvas { canvas ->
+                canvas.nativeCanvas.drawRoundRect(
                     0f,
-                    offsetY.toPx(),
-                    shadowColor
+                    0f,
+                    size.width,
+                    size.height,
+                    radius,
+                    radius,
+                    paint
                 )
             }
-            canvas.nativeCanvas.drawRoundRect(
-                0f,
-                0f,
-                size.width,
-                size.height,
-                borderRadius.toPx(),
-                borderRadius.toPx(),
-                paint
-            )
         }
     }
 } else this

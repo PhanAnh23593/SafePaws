@@ -5,7 +5,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,7 +28,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -50,7 +48,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import com.hanoipetadoption.core.utils.UserPreferences
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -68,7 +65,9 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.hanoipetadoption.R
+import com.hanoipetadoption.core.utils.UserPreferences
 import com.hanoipetadoption.ui.components.CustomTextField
+import com.hanoipetadoption.ui.components.ErrorMessageBanner
 import com.hanoipetadoption.ui.components.PrimaryButton
 import com.hanoipetadoption.ui.theme.DarkBrownText
 import com.hanoipetadoption.ui.theme.NeutralBackground
@@ -415,35 +414,12 @@ fun LoginScreen(
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         errorMessage?.let { msg ->
-                            Surface(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(bottom = 12.dp),
-                                shape = RoundedCornerShape(16.dp),
-                                color = Color(0xFFFFDAD6),
-                                border = BorderStroke(1.dp, Color(0xFFFFB4AB))
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.ErrorOutline,
-                                        contentDescription = "Lỗi",
-                                        tint = Color(0xFFBA1A1A),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = msg,
-                                        style = MaterialTheme.typography.bodyMedium.copy(
-                                            color = Color(0xFF93000A),
-                                            fontWeight = FontWeight.SemiBold,
-                                            fontSize = 13.sp
-                                        )
-                                    )
-                                }
-                            }
+                            ErrorMessageBanner(
+                                message = msg,
+                                modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                                compact = false,
+                                iconContentDescription = "Lỗi",
+                            )
                         }
                     }
 
